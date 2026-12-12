@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cork Ski — Freestyle 3D multijoueur</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛷</text></svg>">
+  <script src="/js/config.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="ui"></div>
+  <div id="toast"></div>
+  <div id="loading" class="loading"><div class="ld-inner"><div class="logo">CORK<span>SKI</span></div><div class="ld-text">Chargement…</div><div class="ld-bar"><div></div></div></div></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

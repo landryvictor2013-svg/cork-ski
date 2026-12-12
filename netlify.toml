@@ -1,0 +1,18 @@
+# Cork Ski sur Netlify : site statique (dist) + API en fonction Netlify + base et temps réel Supabase.
+# Seul réglage à faire dans Netlify : la variable d'environnement DATABASE_URL (voir DEPLOIEMENT.md).
+[build]
+  command = "node scripts/build-netlify.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["@electric-sql/pglite"]
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

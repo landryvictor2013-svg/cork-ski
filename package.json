@@ -1,0 +1,25 @@
+{
+  "name": "cork-ski",
+  "version": "1.0.0",
+  "description": "Jeu de ski freestyle 3D multijoueur",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --no-warnings server/server.js",
+    "test": "node --no-warnings test/run-all.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@supabase/supabase-js": "^2.120.0",
+    "postgres": "^4.3.0",
+    "three": "^0.187.0",
+    "ws": "^8.23.2"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "esbuild": "^0.28.2"
+  }
+}
