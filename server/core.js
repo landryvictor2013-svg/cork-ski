@@ -341,7 +341,9 @@ export function createApi(getDb) {
     } catch (e) {
       const code = e instanceof HttpError ? e.code : 500;
       if (code === 500) console.error(e);
-      return { status: code, body: { error: e instanceof HttpError ? e.message : 'Erreur serveur' } };
+      // détail de l'erreur base de données (jamais de mot de passe dans ces messages) pour aider au diagnostic
+      const detail = !(e instanceof HttpError) ? String(e.message || e).replace(/postgres(ql)?:\/\/[^\s]+/g, '[adresse masquée]').slice(0, 300) : undefined;
+      return { status: code, body: { error: e instanceof HttpError ? e.message : 'Erreur serveur', detail } };
     }
   };
 }
